@@ -1,0 +1,8 @@
+# Generated local build workspace & sparse ext4 container
+pmos_ext4.img
+pmos_work/
+*.macho
+*.img
+*.log
+*.bak
+.DS_Store
