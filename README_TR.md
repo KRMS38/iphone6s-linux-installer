@@ -20,7 +20,11 @@ Sadece bilgisayara bağlı çalışan Netboot sistemlerinden farklı olarak, Lin
    - iOS'u silmeden yanına kurmak isterseniz `bash install.sh --dualboot` kullanabilirsiniz.
 2. **Tethered Boot (Yeniden Başlatma):** Apple A7–A11 cihazlardaki tüm native Linux kurulumlarında olduğu gibi (`checkm8`), telefon tamamen kapanıp yeniden açıldığında bilgisayardan **5 saniyelik** `bash boot.sh` komutu gerekir. Açıldıktan sonra kabloyu çıkarabilirsiniz.
 3. **Kablo Şartı:** Mutlaka **USB-A → Lightning** kablosu kullanın. USB-C → Lightning kabloları `checkm8` aşamasında hata verir.
-4. **Sorumluluk Reddi:** İşlem tamamen kendi sorumluluğunuzdadır. Başlamadan önce önemli verilerinizi yedekleyin.
+4. **Live CD Kullanıcıları İçin Önemli Uyarı:** Eğer **Live CD / Live USB** kullanıyorsanız, programı çalıştırmadan **önce** mutlaka aşağıdaki komutu çalıştırarak `cdrom:` depolarını devre dışı bırakıp paket listesini güncelleyin:
+   ```bash
+   sudo sed -i '/cdrom:/s/^/#/' /etc/apt/sources.list /etc/apt/sources.list.d/*.list 2>/dev/null; sudo apt update
+   ```
+5. **Sorumluluk Reddi:** İşlem tamamen kendi sorumluluğunuzdadır. Başlamadan önce önemli verilerinizi yedekleyin.
 
 ---
 

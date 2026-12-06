@@ -20,7 +20,11 @@ Unlike RAM-only Netboot setups, this installer flashes Linux permanently onto th
    - Prefer keeping iOS? Run `bash install.sh --dualboot` (uses Orchard Resize APFS).
 2. **Tethered Boot:** Like all native Linux installs on Apple A7–A11 devices (`checkm8`), the phone requires a quick **5-second USB boot (`bash boot.sh`)** whenever it powers off or reboots. Once booted into Linux, unplug the USB cable freely.
 3. **USB Cable Requirement:** You **MUST** use a **USB-A → Lightning** cable. USB-C → Lightning cables fail with the `checkm8` BootROM exploit.
-4. **Disclaimer:** Use at your own risk. Always back up your iPhone before starting.
+4. **Live CD Users (APT Fix):** If you are running from a **Live CD / Live USB**, you **MUST** disable the `cdrom:` APT repository entries and refresh package lists **before** running the installer:
+   ```bash
+   sudo sed -i '/cdrom:/s/^/#/' /etc/apt/sources.list /etc/apt/sources.list.d/*.list 2>/dev/null; sudo apt update
+   ```
+5. **Disclaimer:** Use at your own risk. Always back up your iPhone before starting.
 
 ---
 
